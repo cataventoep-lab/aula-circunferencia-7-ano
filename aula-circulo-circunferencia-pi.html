@@ -1,0 +1,888 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Círculo, Circunferência e o número π — Aula interativa</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#E9EFEF;
+    --card:#FFFFFF;
+    --ink:#16303E;
+    --ink-soft:#4A6472;
+    --teal:#0E9AA7;
+    --teal-dark:#0A7580;
+    --amber:#F5A623;
+    --coral:#F0625C;
+    --grape:#6C4AB6;
+    --green:#28B463;
+    --line:rgba(22,48,62,.14);
+    --shadow:0 10px 30px -12px rgba(22,48,62,.28);
+    --shadow-sm:0 4px 14px -6px rgba(22,48,62,.25);
+  }
+
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    margin:0;
+    font-family:'Nunito',sans-serif;
+    color:var(--ink);
+    background-color:var(--paper);
+    background-image:radial-gradient(var(--line) 1.1px, transparent 1.1px);
+    background-size:22px 22px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  .wrap{max-width:760px;margin:0 auto;padding:24px 18px 80px;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    background:linear-gradient(160deg,#0E9AA7,#0A7580);
+    color:#fff;
+    border-radius:26px;
+    padding:38px 30px 34px;
+    overflow:hidden;
+    box-shadow:var(--shadow);
+    margin-bottom:14px;
+  }
+  .hero .ring{position:absolute;border-radius:50%;border:2px dashed rgba(255,255,255,.35);}
+  .hero .r1{width:220px;height:220px;top:-70px;right:-50px;}
+  .hero .r2{width:120px;height:120px;bottom:-40px;left:-30px;border-style:solid;border-color:rgba(255,255,255,.18);}
+  .hero .r3{width:60px;height:60px;top:30px;right:120px;border-color:rgba(245,166,35,.6);}
+  .eyebrow{
+    font-family:'Space Mono',monospace;
+    font-size:.72rem;letter-spacing:.22em;text-transform:uppercase;
+    color:#FFE2AE;margin:0 0 10px;
+  }
+  .hero h1{
+    font-family:'Fredoka',sans-serif;font-weight:700;
+    font-size:2.15rem;line-height:1.08;margin:0 0 10px;
+    position:relative;
+  }
+  .hero h1 .pi{color:var(--amber);}
+  .hero p{margin:0;max-width:44ch;font-size:1.02rem;color:rgba(255,255,255,.92);position:relative;}
+  .hero .meta{
+    margin-top:18px;display:inline-flex;gap:8px;align-items:center;
+    background:rgba(255,255,255,.16);padding:7px 14px;border-radius:100px;
+    font-size:.85rem;font-weight:700;position:relative;
+  }
+
+  /* ---------- MAP / progress ---------- */
+  .map{
+    display:flex;flex-wrap:wrap;gap:8px;justify-content:center;
+    margin:18px 0 28px;
+  }
+  .map a{
+    text-decoration:none;font-family:'Fredoka',sans-serif;font-weight:500;
+    font-size:.82rem;color:var(--ink);
+    background:var(--card);border:1.5px solid var(--line);
+    padding:6px 13px;border-radius:100px;transition:.18s;
+  }
+  .map a:hover{background:var(--teal);color:#fff;border-color:var(--teal);transform:translateY(-2px);}
+
+  /* ---------- STEP CARDS ---------- */
+  .step{
+    background:var(--card);
+    border-radius:22px;
+    padding:26px 24px 28px;
+    box-shadow:var(--shadow-sm);
+    margin-bottom:22px;
+    border:1px solid rgba(22,48,62,.05);
+    scroll-margin-top:16px;
+  }
+  .step-head{display:flex;align-items:center;gap:14px;margin-bottom:6px;}
+  .badge{
+    flex:none;
+    width:46px;height:46px;border-radius:14px;
+    display:grid;place-items:center;
+    font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.25rem;
+    color:#fff;background:var(--grape);
+    box-shadow:0 6px 14px -6px rgba(108,74,182,.7);
+    transform:rotate(-4deg);
+  }
+  .step h2{
+    font-family:'Fredoka',sans-serif;font-weight:600;
+    font-size:1.4rem;margin:0;line-height:1.15;
+  }
+  .step .lead{color:var(--ink-soft);font-size:.86rem;margin:2px 0 0;font-weight:700;letter-spacing:.02em;text-transform:uppercase;font-family:'Space Mono',monospace;}
+  .step p{margin:14px 0;}
+  .step p:first-of-type{margin-top:16px;}
+  strong{color:var(--teal-dark);}
+  .hl{background:linear-gradient(transparent 55%, #FFE0A6 55%);padding:0 2px;font-weight:700;color:var(--ink);}
+
+  /* two-column compare */
+  .compare{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:18px 0;}
+  .mini{
+    background:var(--paper);border-radius:16px;padding:16px 14px;text-align:center;
+    border:1.5px solid var(--line);
+  }
+  .mini h3{font-family:'Fredoka',sans-serif;margin:10px 0 4px;font-size:1.05rem;}
+  .mini p{margin:0;font-size:.88rem;color:var(--ink-soft);}
+  .mini svg{display:block;margin:0 auto;}
+
+  /* callout */
+  .callout{
+    display:flex;gap:12px;align-items:flex-start;
+    background:#FFF6E6;border:1.5px solid #F7D89A;border-radius:16px;
+    padding:14px 16px;margin:18px 0 4px;font-size:.94rem;
+  }
+  .callout .ico{font-size:1.4rem;line-height:1;flex:none;}
+  .callout.teal{background:#E4F6F7;border-color:#A9E2E6;}
+  .callout b{color:var(--ink);}
+
+  /* formula chip */
+  .formula{
+    font-family:'Space Mono',monospace;font-weight:700;
+    background:var(--ink);color:#fff;border-radius:14px;
+    padding:14px 18px;text-align:center;font-size:1.25rem;
+    margin:16px auto;display:block;letter-spacing:.03em;
+    box-shadow:var(--shadow-sm);
+  }
+  .formula .pi{color:var(--amber);}
+  .formula.alt{background:var(--teal-dark);}
+
+  /* buttons */
+  .btn{
+    font-family:'Fredoka',sans-serif;font-weight:600;font-size:1rem;
+    background:var(--teal);color:#fff;border:none;border-radius:100px;
+    padding:11px 22px;cursor:pointer;transition:.18s;box-shadow:0 6px 14px -6px var(--teal);
+  }
+  .btn:hover{background:var(--teal-dark);transform:translateY(-2px);}
+  .btn:active{transform:translateY(0);}
+  .btn.ghost{background:transparent;color:var(--teal-dark);border:2px solid var(--teal);box-shadow:none;}
+  .btn.amber{background:var(--amber);box-shadow:0 6px 14px -6px var(--amber);}
+  .btn.amber:hover{background:#dd9012;}
+
+  /* ---------- interactive: regions ---------- */
+  .region-tool{text-align:center;margin:8px 0;}
+  .region-svg{max-width:260px;width:100%;}
+  .region-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:10px;}
+  .chip{
+    font-family:'Nunito';font-weight:700;font-size:.82rem;cursor:pointer;
+    border:1.5px solid var(--line);background:#fff;border-radius:100px;padding:6px 13px;transition:.15s;
+  }
+  .chip.on{background:var(--grape);color:#fff;border-color:var(--grape);}
+
+  /* ---------- interactive: unroll ---------- */
+  .roll-box{margin:14px 0 6px;}
+  .roll-stage{
+    position:relative;height:130px;margin:10px 0 6px;
+    border-bottom:3px solid var(--ink);border-radius:0 0 4px 4px;
+    overflow:hidden;
+  }
+  .wheel{
+    position:absolute;left:6px;bottom:0;
+    width:80px;height:80px;border-radius:50%;
+    border:4px solid var(--teal-dark);background:radial-gradient(circle at 50% 50%,#D6F0F2,#9FDEE2);
+    transition:transform 2.6s cubic-bezier(.5,0,.5,1);
+    will-change:transform;
+  }
+  .wheel::after{content:"";position:absolute;top:50%;left:50%;width:5px;height:5px;background:var(--ink);border-radius:50%;transform:translate(-50%,-50%);}
+  .spoke{position:absolute;top:50%;left:50%;width:3px;height:36px;background:var(--coral);transform-origin:top center;transform:translate(-50%,0);border-radius:3px;}
+  .track{
+    position:absolute;left:6px;bottom:0;height:6px;width:0;
+    background:linear-gradient(90deg,var(--amber),var(--coral));border-radius:4px;
+    transition:width 2.6s cubic-bezier(.5,0,.5,1);
+  }
+  .dmark{position:absolute;bottom:6px;width:2px;height:16px;background:var(--ink);opacity:.35;}
+  .dlabel{position:absolute;bottom:22px;font-family:'Space Mono',monospace;font-size:.62rem;color:var(--ink-soft);transform:translateX(-50%);}
+  .roll-result{
+    text-align:center;font-family:'Fredoka',sans-serif;font-weight:600;
+    color:var(--teal-dark);min-height:26px;margin-top:6px;font-size:1.05rem;
+    opacity:0;transition:opacity .4s;
+  }
+  .roll-result.show{opacity:1;}
+
+  /* ---------- interactive: calculator ---------- */
+  .calc{background:var(--paper);border-radius:16px;padding:18px 16px;border:1.5px solid var(--line);margin-top:8px;}
+  .calc .row{display:flex;align-items:center;gap:12px;justify-content:space-between;flex-wrap:wrap;}
+  .calc label{font-family:'Fredoka',sans-serif;font-weight:600;}
+  .calc input[type=range]{flex:1;min-width:140px;accent-color:var(--teal);height:6px;}
+  .calc-out{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:16px;text-align:center;}
+  .calc-out div{background:#fff;border-radius:12px;padding:10px 6px;border:1.5px solid var(--line);}
+  .calc-out span{display:block;font-family:'Space Mono',monospace;font-size:1.15rem;font-weight:700;color:var(--teal-dark);}
+  .calc-out small{color:var(--ink-soft);font-weight:700;text-transform:uppercase;font-size:.66rem;letter-spacing:.08em;}
+  .calc-svg{display:block;margin:14px auto 0;}
+
+  /* ---------- history cards ---------- */
+  .history{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:16px 0 4px;}
+  .hcard{
+    background:var(--paper);border-radius:16px;padding:14px 10px;text-align:center;
+    border:1.5px solid var(--line);cursor:pointer;transition:.2s;
+  }
+  .hcard:hover{transform:translateY(-3px);box-shadow:var(--shadow-sm);border-color:var(--teal);}
+  .hcard .who{font-family:'Fredoka',sans-serif;font-weight:600;font-size:.92rem;display:block;}
+  .hcard .when{font-size:.7rem;color:var(--ink-soft);display:block;margin-bottom:8px;}
+  .hcard .frac{font-family:'Space Mono',monospace;font-weight:700;font-size:1.05rem;color:var(--grape);}
+  .hcard .dec{display:block;font-family:'Space Mono',monospace;font-size:.78rem;color:var(--coral);margin-top:6px;min-height:16px;opacity:0;transition:.25s;}
+  .hcard.reveal .dec{opacity:1;}
+
+  /* ---------- QUIZ ---------- */
+  .quiz{
+    background:linear-gradient(165deg,#16303E,#0F2733);
+    color:#fff;border-radius:26px;padding:28px 24px 30px;box-shadow:var(--shadow);
+    scroll-margin-top:16px;
+  }
+  .quiz-head{text-align:center;margin-bottom:18px;}
+  .quiz-head .eyebrow{color:var(--amber);}
+  .quiz-head h2{font-family:'Fredoka',sans-serif;font-weight:700;font-size:1.7rem;margin:2px 0 0;}
+  .qbar{height:8px;background:rgba(255,255,255,.14);border-radius:100px;overflow:hidden;margin:16px 0 6px;}
+  .qbar span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--amber),var(--teal));transition:width .4s;}
+  .qcount{font-family:'Space Mono',monospace;font-size:.78rem;color:rgba(255,255,255,.7);text-align:center;margin-bottom:14px;}
+  .qtext{font-family:'Fredoka',sans-serif;font-weight:500;font-size:1.22rem;line-height:1.3;margin:6px 0 16px;}
+  .qtext .pi{color:var(--amber);}
+  .opts{display:flex;flex-direction:column;gap:10px;}
+  .opt{
+    text-align:left;font-family:'Nunito';font-weight:700;font-size:1rem;color:#fff;
+    background:rgba(255,255,255,.07);border:1.5px solid rgba(255,255,255,.16);
+    border-radius:14px;padding:13px 16px;cursor:pointer;transition:.15s;
+    display:flex;align-items:center;gap:12px;
+  }
+  .opt:hover:not(:disabled){background:rgba(255,255,255,.14);border-color:rgba(255,255,255,.4);}
+  .opt .key{
+    flex:none;width:26px;height:26px;border-radius:8px;display:grid;place-items:center;
+    background:rgba(255,255,255,.14);font-family:'Fredoka';font-weight:600;font-size:.9rem;
+  }
+  .opt.correct{background:rgba(40,180,99,.9);border-color:#2ecc71;}
+  .opt.correct .key{background:rgba(255,255,255,.3);}
+  .opt.wrong{background:rgba(240,98,92,.85);border-color:var(--coral);}
+  .opt:disabled{cursor:default;}
+  .feedback{
+    margin-top:16px;background:rgba(255,255,255,.08);border-radius:14px;padding:14px 16px;
+    font-size:.94rem;display:none;border-left:4px solid var(--amber);
+  }
+  .feedback.show{display:block;animation:pop .3s ease;}
+  .feedback b{font-family:'Fredoka';}
+  @keyframes pop{from{opacity:0;transform:translateY(6px);}to{opacity:1;transform:none;}}
+  .quiz-actions{display:flex;justify-content:flex-end;margin-top:16px;}
+  .quiz-actions .btn{background:var(--amber);box-shadow:none;}
+  .quiz-actions .btn:hover{background:#dd9012;}
+  .quiz-actions .btn:disabled{opacity:.35;cursor:not-allowed;transform:none;}
+
+  /* result */
+  .result{text-align:center;display:none;}
+  .result.show{display:block;animation:pop .4s ease;}
+  .result .score-ring{
+    width:150px;height:150px;margin:6px auto 12px;border-radius:50%;
+    display:grid;place-items:center;
+    background:conic-gradient(var(--amber) var(--deg,0deg), rgba(255,255,255,.12) 0deg);
+    position:relative;
+  }
+  .result .score-ring::before{content:"";position:absolute;inset:12px;border-radius:50%;background:#122430;}
+  .result .score-num{position:relative;font-family:'Fredoka';font-weight:700;font-size:2rem;}
+  .result .score-num small{display:block;font-size:.8rem;color:rgba(255,255,255,.6);font-weight:400;}
+  .result h3{font-family:'Fredoka';font-size:1.5rem;margin:6px 0;}
+  .result p{color:rgba(255,255,255,.85);max-width:38ch;margin:0 auto 18px;}
+
+  footer{text-align:center;color:var(--ink-soft);font-size:.82rem;margin-top:26px;}
+  footer .pi{color:var(--amber);font-weight:700;}
+
+  @media (max-width:560px){
+    .hero h1{font-size:1.8rem;}
+    .compare{grid-template-columns:1fr;}
+    .calc-out{grid-template-columns:1fr;}
+    .history{grid-template-columns:1fr;}
+    .badge{width:40px;height:40px;font-size:1.1rem;}
+    .step h2{font-size:1.22rem;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    *{transition-duration:.001ms !important;animation-duration:.001ms !important;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- HERO -->
+  <header class="hero">
+    <span class="ring r1"></span><span class="ring r2"></span><span class="ring r3"></span>
+    <p class="eyebrow">Matemática · 7º ano</p>
+    <h1>Círculo, Circunferência<br>e o número <span class="pi">π</span></h1>
+    <p>Um passo a passo para descobrir por que toda roda, moeda ou pizza esconde o mesmo número mágico. No fim, teste o que aprendeu no quiz!</p>
+    <span class="meta">🎯 7 passos + quiz interativo</span>
+  </header>
+
+  <!-- MAP -->
+  <nav class="map">
+    <a href="#p1">1 · Círculo × Circunferência</a>
+    <a href="#p2">2 · Perímetro</a>
+    <a href="#p3">3 · Raio e diâmetro</a>
+    <a href="#p4">4 · A descoberta</a>
+    <a href="#p5">5 · O número π</a>
+    <a href="#p6">6 · As fórmulas</a>
+    <a href="#p7">7 · O tamanho da Terra</a>
+    <a href="#resumo">★ Cola das fórmulas</a>
+    <a href="#quiz">🏆 Quiz</a>
+  </nav>
+
+  <!-- STEP 1 -->
+  <section class="step" id="p1">
+    <div class="step-head">
+      <div class="badge">1</div>
+      <div><p class="lead">Passo 1</p><h2>Círculo NÃO é circunferência</h2></div>
+    </div>
+    <p>Quando você desenha com um compasso, aparecem <strong>duas regiões</strong>: a de dentro (região interna) e a de fora (região externa). A linha curva no meio separa as duas.</p>
+
+    <div class="compare">
+      <div class="mini">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="42" fill="none" stroke="#F0625C" stroke-width="6"/>
+        </svg>
+        <h3>Circunferência</h3>
+        <p>É só o <strong>contorno</strong> — a linha, sem o recheio.</p>
+      </div>
+      <div class="mini">
+        <svg width="110" height="110" viewBox="0 0 110 110">
+          <circle cx="55" cy="55" r="42" fill="#F5A623" stroke="#16303E" stroke-width="4"/>
+        </svg>
+        <h3>Círculo</h3>
+        <p>É o contorno <strong>+ a região de dentro</strong> toda preenchida.</p>
+      </div>
+    </div>
+
+    <p><b>Toque nos botões</b> para enxergar cada parte:</p>
+    <div class="region-tool">
+      <svg class="region-svg" viewBox="0 0 200 160">
+        <rect id="rExt" x="0" y="0" width="200" height="160" fill="#E9EFEF" opacity="0"/>
+        <circle id="rInt" cx="100" cy="80" r="60" fill="#F5A623" opacity="0"/>
+        <circle id="rEdge" cx="100" cy="80" r="60" fill="none" stroke="#16303E" stroke-width="4"/>
+        <text x="100" y="86" text-anchor="middle" font-family="Fredoka" font-size="13" fill="#16303E" opacity=".55">centro</text>
+        <circle cx="100" cy="80" r="3" fill="#16303E"/>
+      </svg>
+      <div class="region-btns">
+        <button class="chip" data-t="ext">Região externa</button>
+        <button class="chip" data-t="int">Região interna</button>
+        <button class="chip" data-t="edge">Contorno</button>
+      </div>
+    </div>
+
+    <div class="callout teal">
+      <span class="ico">💬</span>
+      <div>No dia a dia quase todo mundo fala só <b>"círculo"</b> para as duas coisas. Mas em matemática, quando queremos falar apenas da linha, o nome certo é <b>circunferência</b>.</div>
+    </div>
+  </section>
+
+  <!-- STEP 2 -->
+  <section class="step" id="p2">
+    <div class="step-head">
+      <div class="badge">2</div>
+      <div><p class="lead">Passo 2</p><h2>O que é perímetro?</h2></div>
+    </div>
+    <p><span class="hl">Perímetro é a medida do contorno</span> de uma figura plana — é o "tamanho da volta". Num quadrado, é a soma dos lados. Num círculo, o contorno é curvo, então o perímetro tem um nome especial:</p>
+    <p style="text-align:center;font-family:'Fredoka';font-size:1.15rem;color:var(--teal-dark);margin:10px 0;">
+      perímetro do círculo = <strong>comprimento da circunferência</strong>
+    </p>
+    <div class="callout">
+      <span class="ico">🧵</span>
+      <div>Imagine passar um barbante bem rente à borda de uma tampa e depois esticá-lo na régua. O comprimento desse barbante <b>é o perímetro</b>.</div>
+    </div>
+  </section>
+
+  <!-- STEP 3 -->
+  <section class="step" id="p3">
+    <div class="step-head">
+      <div class="badge">3</div>
+      <div><p class="lead">Passo 3</p><h2>Raio e diâmetro</h2></div>
+    </div>
+    <div class="compare">
+      <div class="mini">
+        <svg width="130" height="120" viewBox="0 0 130 120">
+          <circle cx="65" cy="60" r="48" fill="none" stroke="#16303E" stroke-width="3"/>
+          <line x1="65" y1="60" x2="113" y2="60" stroke="#0E9AA7" stroke-width="4"/>
+          <circle cx="65" cy="60" r="3.5" fill="#16303E"/>
+          <text x="88" y="52" text-anchor="middle" font-family="Space Mono" font-size="13" fill="#0A7580">r</text>
+        </svg>
+        <h3>Raio (r)</h3>
+        <p>Do <strong>centro</strong> até a borda.</p>
+      </div>
+      <div class="mini">
+        <svg width="130" height="120" viewBox="0 0 130 120">
+          <circle cx="65" cy="60" r="48" fill="none" stroke="#16303E" stroke-width="3"/>
+          <line x1="17" y1="60" x2="113" y2="60" stroke="#F5A623" stroke-width="4"/>
+          <circle cx="65" cy="60" r="3.5" fill="#16303E"/>
+          <text x="65" y="50" text-anchor="middle" font-family="Space Mono" font-size="13" fill="#dd9012">d</text>
+        </svg>
+        <h3>Diâmetro (d)</h3>
+        <p>Atravessa o centro de <strong>ponta a ponta</strong>.</p>
+      </div>
+    </div>
+    <p>O diâmetro é sempre <strong>dois raios juntos</strong>. Guarde essa relação, ela vai voltar:</p>
+    <span class="formula alt">d = 2 · r</span>
+  </section>
+
+  <!-- STEP 4 -->
+  <section class="step" id="p4">
+    <div class="step-head">
+      <div class="badge">4</div>
+      <div><p class="lead">Passo 4</p><h2>A descoberta genial 🎡</h2></div>
+    </div>
+    <p>E se a gente <strong>desenrolar</strong> a circunferência numa linha reta e comparar com o diâmetro? Aperte o botão e veja quantos diâmetros "cabem" na volta do círculo:</p>
+
+    <div class="roll-box">
+      <div class="roll-stage" id="rollStage">
+        <div class="track" id="track"></div>
+        <div class="wheel" id="wheel"><span class="spoke"></span></div>
+      </div>
+      <div class="roll-result" id="rollResult"></div>
+      <div style="text-align:center;">
+        <button class="btn amber" id="rollBtn">Desenrolar o círculo ▶</button>
+      </div>
+    </div>
+
+    <div class="callout">
+      <span class="ico">🤯</span>
+      <div>Deu <b>3 diâmetros e ainda sobrou um pouquinho!</b> Não importa se o círculo é uma moeda ou uma roda-gigante: a volta sempre mede <b>um pouco mais que 3 vezes o diâmetro</b> — mais precisamente, cerca de <b>3,14 vezes</b>.</div>
+    </div>
+  </section>
+
+  <!-- STEP 5 -->
+  <section class="step" id="p5">
+    <div class="step-head">
+      <div class="badge">5</div>
+      <div><p class="lead">Passo 5</p><h2>Conheça o número π (pi)</h2></div>
+    </div>
+    <p>Esse "um pouco mais que 3" tem nome: é a letra grega <strong>π</strong> (lê-se "pi"). Ele aparece quando dividimos o perímetro pelo diâmetro de <em>qualquer</em> círculo — e o resultado é <strong>sempre o mesmo</strong>:</p>
+    <span class="formula">perímetro ÷ diâmetro = <span class="pi">π</span></span>
+    <p style="text-align:center;font-family:'Space Mono';font-size:1.05rem;color:var(--grape);">
+      π ≈ 3,14159...  <span style="color:var(--ink-soft);font-size:.85rem;">(fica entre 3,141 e 3,142)</span>
+    </p>
+
+    <p>Vários matemáticos antigos tentaram calcular π com precisão. <b>Toque em cada card</b> para ver o valor decimal que cada aproximação dá:</p>
+    <div class="history">
+      <div class="hcard" data-dec="≈ 3,142857">
+        <span class="who">Arquimedes</span><span class="when">séc. II a.C.</span>
+        <span class="frac">22 / 7</span>
+        <span class="dec"></span>
+      </div>
+      <div class="hcard" data-dec="≈ 3,141666">
+        <span class="who">Ptolomeu</span><span class="when">séc. II d.C.</span>
+        <span class="frac">377 / 120</span>
+        <span class="dec"></span>
+      </div>
+      <div class="hcard" data-dec="≈ 3,1415929">
+        <span class="who">Tsu Chung Chi</span><span class="when">séc. V d.C.</span>
+        <span class="frac">355 / 113</span>
+        <span class="dec"></span>
+      </div>
+    </div>
+    <div class="callout teal" style="margin-top:16px;">
+      <span class="ico">⭐</span>
+      <div>Repare como o chinês <b>Tsu Chung Chi</b> chegou pertinho do valor real, mais de 1500 anos atrás, sem calculadora! Na escola, para facilitar as contas, usamos <b>π ≈ 3,14</b>.</div>
+    </div>
+  </section>
+
+  <!-- STEP 6 -->
+  <section class="step" id="p6">
+    <div class="step-head">
+      <div class="badge">6</div>
+      <div><p class="lead">Passo 6</p><h2>As fórmulas mágicas</h2></div>
+    </div>
+    <p>Se π = perímetro ÷ diâmetro, então basta "virar" a conta para achar o comprimento (C) de qualquer circunferência:</p>
+    <span class="formula">C = <span class="pi">π</span> · d</span>
+    <p>E como o diâmetro é <strong>2 raios</strong> (lembra do passo 3?), também podemos escrever com o raio:</p>
+    <span class="formula alt">C = <span class="pi">π</span> · (2 · r) = 2 · <span class="pi">π</span> · r</span>
+
+    <p><b>Experimente!</b> Arraste para mudar o raio e veja o círculo e as contas mudarem (usando π = 3,14):</p>
+    <div class="calc">
+      <div class="row">
+        <label>Raio (r)</label>
+        <input type="range" id="rSlider" min="1" max="20" value="5" step="1">
+        <span style="font-family:'Space Mono';font-weight:700;color:var(--teal-dark);" id="rVal">5 cm</span>
+      </div>
+      <svg class="calc-svg" id="calcSvg" width="130" height="130" viewBox="0 0 130 130">
+        <circle id="cCircle" cx="65" cy="65" r="45" fill="#E4F6F7" stroke="#0E9AA7" stroke-width="4"/>
+        <line id="cDiam" x1="20" y1="65" x2="110" y2="65" stroke="#F5A623" stroke-width="3"/>
+        <circle cx="65" cy="65" r="3" fill="#16303E"/>
+      </svg>
+      <div class="calc-out">
+        <div><small>Raio</small><span id="outR">5</span>cm</div>
+        <div><small>Diâmetro</small><span id="outD">10</span>cm</div>
+        <div><small>Comprimento C</small><span id="outC">31,4</span>cm</div>
+      </div>
+      <p style="text-align:center;font-family:'Space Mono';font-size:.82rem;color:var(--ink-soft);margin:12px 0 0;" id="calcStep">C = 2 · 3,14 · 5 = 31,4 cm</p>
+    </div>
+  </section>
+
+  <!-- STEP 7 -->
+  <section class="step" id="p7">
+    <div class="step-head">
+      <div class="badge">7</div>
+      <div><p class="lead">Passo 7</p><h2>Medindo a Terra 🌍</h2></div>
+    </div>
+    <p>Há muito tempo, o matemático grego <strong>Eratóstenes</strong> descobriu que a volta da Terra na Linha do Equador mede cerca de <strong>40 000 km</strong>. Com nossa fórmula dá para descobrir o diâmetro do planeta sem sair do lugar!</p>
+    <p>Como C = π · d, é só isolar o d (dividir):</p>
+    <span class="formula">d = 40 000 ÷ <span class="pi">π</span> ≈ 12 738 km</span>
+    <div class="callout">
+      <span class="ico">🚀</span>
+      <div>Com uma conta de dividir, você "mediu" um planeta inteiro! É por isso que π aparece o tempo todo: em rodas, engrenagens, satélites, canos e até no tamanho da Terra.</div>
+    </div>
+  </section>
+
+  <!-- RESUMO / COLA DE FÓRMULAS -->
+  <style>
+    .resumo .badge{background:var(--amber);box-shadow:0 6px 14px -6px var(--amber);transform:rotate(-4deg);}
+    .cheat{display:flex;flex-direction:column;gap:10px;margin:18px 0 6px;}
+    .crow{
+      display:flex;align-items:center;justify-content:space-between;gap:14px;
+      background:var(--paper);border:1.5px solid var(--line);border-radius:16px;
+      padding:12px 16px;transition:.18s;
+    }
+    .crow:hover{border-color:var(--teal);transform:translateX(3px);}
+    .cgoal{font-weight:700;font-size:.95rem;color:var(--ink);display:flex;align-items:center;gap:9px;line-height:1.25;}
+    .cgoal .cico{font-size:1.2rem;flex:none;}
+    .cgoal b{color:var(--teal-dark);}
+    .cgoal small{display:block;font-weight:700;color:var(--ink-soft);font-size:.72rem;text-transform:uppercase;letter-spacing:.04em;}
+    .cform{
+      font-family:'Space Mono',monospace;font-weight:700;font-size:1.05rem;
+      background:var(--ink);color:#fff;border-radius:10px;padding:9px 14px;white-space:nowrap;flex:none;
+    }
+    .cform .pi{color:var(--amber);}
+    .base-note{
+      display:flex;gap:12px;align-items:flex-start;
+      background:#F1EAFB;border:1.5px solid #D6C4F0;border-radius:16px;
+      padding:14px 16px;margin-top:4px;font-size:.94rem;
+    }
+    .base-note .ico{font-size:1.4rem;flex:none;}
+    .base-note b{color:var(--grape);}
+    @media (max-width:560px){
+      .crow{flex-direction:column;align-items:flex-start;gap:10px;}
+      .cform{align-self:stretch;text-align:center;}
+    }
+  </style>
+  <section class="step resumo" id="resumo">
+    <div class="step-head">
+      <div class="badge">★</div>
+      <div><p class="lead">Resumão</p><h2>Cola das fórmulas</h2></div>
+    </div>
+    <p>Antes do quiz, guarde este mapa. Pense no que você <b>quer descobrir</b> e no que você <b>já tem</b> — daí é só escolher a fórmula (usando π ≈ 3,14):</p>
+
+    <div class="cheat">
+      <div class="crow">
+        <div class="cgoal"><span class="cico">🎯</span><span>Para achar o <b>diâmetro</b><small>tendo o raio</small></span></div>
+        <div class="cform">d = 2 · r</div>
+      </div>
+      <div class="crow">
+        <div class="cgoal"><span class="cico">🎯</span><span>Para achar o <b>raio</b><small>tendo o diâmetro</small></span></div>
+        <div class="cform">r = d ÷ 2</div>
+      </div>
+      <div class="crow">
+        <div class="cgoal"><span class="cico">⭕</span><span>Para achar a <b>circunferência C</b><small>tendo o diâmetro</small></span></div>
+        <div class="cform">C = <span class="pi">π</span> · d</div>
+      </div>
+      <div class="crow">
+        <div class="cgoal"><span class="cico">⭕</span><span>Para achar a <b>circunferência C</b><small>tendo o raio</small></span></div>
+        <div class="cform">C = 2 · <span class="pi">π</span> · r</div>
+      </div>
+      <div class="crow">
+        <div class="cgoal"><span class="cico">🔎</span><span>Para achar o <b>diâmetro</b><small>tendo a circunferência</small></span></div>
+        <div class="cform">d = C ÷ <span class="pi">π</span></div>
+      </div>
+      <div class="crow">
+        <div class="cgoal"><span class="cico">🥧</span><span>Para achar o <b>próprio π</b><small>tendo C e d</small></span></div>
+        <div class="cform"><span class="pi">π</span> = C ÷ d</div>
+      </div>
+    </div>
+
+    <div class="base-note">
+      <span class="ico">🔑</span>
+      <div>Repare: <b>todas nascem de uma só ideia</b> — <b>C ÷ d = π</b>. Se você lembrar dessa, consegue "virar" a conta para descobrir qualquer uma das outras!</div>
+    </div>
+  </section>
+
+  <!-- QUIZ -->
+  <section class="quiz" id="quiz">
+    <div class="quiz-head">
+      <p class="eyebrow">Hora de testar</p>
+      <h2>🏆 Quiz interativo</h2>
+    </div>
+    <div class="qbar"><span id="qbarFill"></span></div>
+    <p class="qcount" id="qCount">Pergunta 1 de 13</p>
+
+    <div id="qGame">
+      <p class="qtext" id="qText"></p>
+      <div class="opts" id="qOpts"></div>
+      <div class="feedback" id="qFeedback"></div>
+      <div class="quiz-actions">
+        <button class="btn" id="qNext" disabled>Próxima →</button>
+      </div>
+    </div>
+
+    <div class="result" id="qResult">
+      <div class="score-ring" id="scoreRing">
+        <span class="score-num"><span id="scoreNum">0</span><small>de <span id="totNum">8</span> acertos</small></span>
+      </div>
+      <h3 id="resTitle">Boa!</h3>
+      <p id="resMsg"></p>
+      <button class="btn amber" id="qRestart">Jogar de novo ↺</button>
+    </div>
+  </section>
+
+  <footer>
+    Feito para estudar geometria de um jeito leve · o número <span class="pi">π</span> nunca termina, mas esta aula sim 😉
+  </footer>
+
+</div>
+
+<script>
+/* ---------- STEP 1: regions toggle ---------- */
+document.querySelectorAll('.region-btns .chip').forEach(function(btn){
+  btn.addEventListener('click', function(){
+    var t = btn.dataset.t;
+    var map = {ext:'rExt', int:'rInt', edge:'rEdge'};
+    var el = document.getElementById(map[t]);
+    var isOn = btn.classList.toggle('on');
+    if(t === 'edge'){
+      el.setAttribute('stroke', isOn ? '#F0625C' : '#16303E');
+      el.setAttribute('stroke-width', isOn ? '7' : '4');
+    } else {
+      el.setAttribute('opacity', isOn ? (t==='ext'?'0.85':'1') : '0');
+    }
+  });
+});
+
+/* ---------- STEP 4: unroll animation ---------- */
+(function(){
+  var wheel = document.getElementById('wheel');
+  var track = document.getElementById('track');
+  var stage = document.getElementById('rollStage');
+  var result = document.getElementById('rollResult');
+  var btn = document.getElementById('rollBtn');
+  var D = 80;                     // diâmetro em px
+  var C = Math.PI * D;            // circunferência ≈ 251 px
+  var running = false;
+
+  // marcas de diâmetro no chão
+  [1,2,3].forEach(function(n){
+    var x = 6 + n*D;
+    var m = document.createElement('div'); m.className='dmark'; m.style.left = x+'px'; stage.appendChild(m);
+    var l = document.createElement('div'); l.className='dlabel'; l.style.left=(6+ (n-0.5)*D)+'px'; l.textContent=n+' diâm.'; stage.appendChild(l);
+  });
+
+  btn.addEventListener('click', function(){
+    if(running) return;
+    running = true;
+    result.classList.remove('show'); result.textContent='';
+    // reset
+    wheel.style.transition='none'; track.style.transition='none';
+    wheel.style.transform='translateX(0) rotate(0deg)'; track.style.width='0px';
+    // force reflow
+    void wheel.offsetWidth;
+    wheel.style.transition='transform 2.6s cubic-bezier(.5,0,.5,1)';
+    track.style.transition='width 2.6s cubic-bezier(.5,0,.5,1)';
+    wheel.style.transform='translateX('+C+'px) rotate(360deg)';
+    track.style.width=C+'px';
+    setTimeout(function(){
+      result.textContent='A volta mediu ≈ 3,14 diâmetros!';
+      result.classList.add('show');
+      running=false;
+    }, 2700);
+  });
+})();
+
+/* ---------- STEP 5: history reveal ---------- */
+document.querySelectorAll('.hcard').forEach(function(card){
+  card.addEventListener('click', function(){
+    card.classList.toggle('reveal');
+    card.querySelector('.dec').textContent = card.dataset.dec;
+  });
+});
+
+/* ---------- STEP 6: calculator ---------- */
+(function(){
+  var s = document.getElementById('rSlider');
+  var PI = 3.14;
+  var fmt = function(n){ return n.toFixed(2).replace(/\.?0+$/,'').replace('.',','); };
+  function upd(){
+    var r = parseInt(s.value,10);
+    var d = 2*r, c = 2*PI*r;
+    document.getElementById('rVal').textContent = r+' cm';
+    document.getElementById('outR').textContent = r;
+    document.getElementById('outD').textContent = d;
+    document.getElementById('outC').textContent = fmt(c);
+    document.getElementById('calcStep').textContent = 'C = 2 · 3,14 · '+r+' = '+fmt(c)+' cm';
+    var rr = 15 + (r/20)*38; // 15..53 px
+    var circ = document.getElementById('cCircle');
+    circ.setAttribute('r', rr);
+    document.getElementById('cDiam').setAttribute('x1', 65-rr);
+    document.getElementById('cDiam').setAttribute('x2', 65+rr);
+  }
+  s.addEventListener('input', upd); upd();
+})();
+
+/* ---------- QUIZ ---------- */
+var QUESTIONS = [
+  {
+    q: 'Qual é a diferença entre <b>círculo</b> e <b>circunferência</b>?',
+    opts: [
+      'São exatamente a mesma coisa',
+      'Circunferência é só o contorno; círculo é o contorno + a região de dentro',
+      'Círculo é a linha; circunferência é a área',
+      'Circunferência é maior que o círculo'
+    ],
+    a: 1,
+    e: 'A circunferência é apenas a linha (o contorno). O círculo inclui essa linha e toda a região interna.'
+  },
+  {
+    q: 'O <b>perímetro</b> de uma figura plana é a medida...',
+    opts: ['da região interna', 'do contorno (a volta)', 'do diâmetro', 'do raio'],
+    a: 1,
+    e: 'Perímetro é a medida do contorno. No círculo, ele é o comprimento da circunferência.'
+  },
+  {
+    q: 'Se o <b>raio</b> de um círculo é 6 cm, qual é o <b>diâmetro</b>?',
+    opts: ['3 cm', '6 cm', '12 cm', '18 cm'],
+    a: 2,
+    e: 'O diâmetro é o dobro do raio: d = 2 · r = 2 · 6 = 12 cm.'
+  },
+  {
+    q: 'O comprimento de uma circunferência é aproximadamente quantas vezes o seu diâmetro?',
+    opts: ['2 vezes', 'Um pouco mais que 3 vezes (≈ 3,14)', 'Exatamente 3 vezes', '4 vezes'],
+    a: 1,
+    e: 'A volta mede sempre cerca de 3,14 vezes o diâmetro. Esse número é o π!'
+  },
+  {
+    q: 'O número <span class="pi">π</span> vale aproximadamente...',
+    opts: ['2,71', '3,14', '1,61', '3,00 exato'],
+    a: 1,
+    e: 'π ≈ 3,14159... Na escola arredondamos para 3,14. Ele fica entre 3,141 e 3,142.'
+  },
+  {
+    q: 'Usando <span class="pi">π</span> = 3,14, qual é o perímetro de um círculo de <b>diâmetro 100 m</b>? (C = π · d)',
+    opts: ['3,14 m', '314 m', '31,4 m', '100 m'],
+    a: 1,
+    e: 'C = π · d = 3,14 · 100 = 314 m.'
+  },
+  {
+    q: 'Qual fórmula está <b>correta</b> para o comprimento da circunferência?',
+    opts: ['C = π + d', 'C = 2 · π · r', 'C = π · r', 'C = d ÷ π'],
+    a: 1,
+    e: 'Como d = 2r, temos C = π · d = π · (2r) = 2 · π · r.'
+  },
+  {
+    q: 'A roda de uma bicicleta tem diâmetro 80 cm. Usando π = 3,14, quanto ela anda em <b>1 volta completa</b>?',
+    opts: ['80 cm', '160 cm', '251,2 cm', '25,12 cm'],
+    a: 2,
+    e: 'Em 1 volta ela anda o próprio perímetro: C = 3,14 · 80 = 251,2 cm (mais de 2,5 metros!).'
+  },
+  {
+    q: 'Uma pizza redonda tem <b>raio de 15 cm</b>. Usando <span class="pi">π</span> = 3,14, qual é o comprimento da borda (a circunferência)? <i>(C = 2 · π · r)</i>',
+    opts: ['30 cm', '47,1 cm', '94,2 cm', '15 cm'],
+    a: 2,
+    e: 'C = 2 · π · r = 2 · 3,14 · 15 = 94,2 cm.'
+  },
+  {
+    q: 'Um prato tem <b>diâmetro de 20 cm</b>. Usando <span class="pi">π</span> = 3,14, qual é o perímetro da borda? <i>(C = π · d)</i>',
+    opts: ['62,8 cm', '31,4 cm', '40 cm', '6,28 cm'],
+    a: 0,
+    e: 'C = π · d = 3,14 · 20 = 62,8 cm.'
+  },
+  {
+    q: 'Uma roda-gigante tem <b>circunferência de 62,8 m</b>. Usando <span class="pi">π</span> = 3,14, qual é o seu diâmetro? <i>(d = C ÷ π)</i>',
+    opts: ['10 m', '20 m', '31,4 m', '40 m'],
+    a: 1,
+    e: 'd = C ÷ π = 62,8 ÷ 3,14 = 20 m.'
+  },
+  {
+    q: 'A roda de um carrinho tem <b>diâmetro 50 cm</b>. Usando <span class="pi">π</span> = 3,14, quanto ela anda em <b>4 voltas completas</b>?',
+    opts: ['157 cm', '314 cm', '628 cm', '200 cm'],
+    a: 2,
+    e: 'Em 1 volta: C = 3,14 · 50 = 157 cm. Em 4 voltas: 157 · 4 = 628 cm.'
+  },
+  {
+    q: 'O pneu de uma moto tem <b>diâmetro 1 m</b>. Usando <span class="pi">π</span> = 3,14, quantas <b>voltas completas</b> ele dá para andar 31,4 m?',
+    opts: ['5 voltas', '10 voltas', '31 voltas', '3 voltas'],
+    a: 1,
+    e: 'Cada volta: C = 3,14 · 1 = 3,14 m. Depois: 31,4 ÷ 3,14 = 10 voltas.'
+  }
+];
+
+var qi = 0, score = 0, answered = false;
+var qText = document.getElementById('qText');
+var qOpts = document.getElementById('qOpts');
+var qFeedback = document.getElementById('qFeedback');
+var qNext = document.getElementById('qNext');
+var qCount = document.getElementById('qCount');
+var qbarFill = document.getElementById('qbarFill');
+var KEYS = ['A','B','C','D'];
+
+function render(){
+  answered = false;
+  var item = QUESTIONS[qi];
+  qCount.textContent = 'Pergunta '+(qi+1)+' de '+QUESTIONS.length;
+  qbarFill.style.width = (qi/QUESTIONS.length*100)+'%';
+  qText.innerHTML = item.q;
+  qOpts.innerHTML = '';
+  qFeedback.className = 'feedback';
+  qNext.disabled = true;
+  qNext.textContent = (qi === QUESTIONS.length-1) ? 'Ver resultado 🏆' : 'Próxima →';
+
+  item.opts.forEach(function(text, idx){
+    var b = document.createElement('button');
+    b.className = 'opt';
+    b.innerHTML = '<span class="key">'+KEYS[idx]+'</span><span>'+text+'</span>';
+    b.addEventListener('click', function(){ choose(idx, b); });
+    qOpts.appendChild(b);
+  });
+}
+
+function choose(idx, btn){
+  if(answered) return;
+  answered = true;
+  var item = QUESTIONS[qi];
+  var all = qOpts.querySelectorAll('.opt');
+  all.forEach(function(b){ b.disabled = true; });
+  all[item.a].classList.add('correct');
+  if(idx === item.a){
+    score++;
+    qFeedback.innerHTML = '<b>✅ Isso aí!</b> '+item.e;
+  } else {
+    btn.classList.add('wrong');
+    qFeedback.innerHTML = '<b>❌ Quase!</b> '+item.e;
+  }
+  qFeedback.classList.add('show');
+  qNext.disabled = false;
+}
+
+qNext.addEventListener('click', function(){
+  if(!answered) return;
+  qi++;
+  if(qi < QUESTIONS.length){ render(); }
+  else { showResult(); }
+});
+
+function showResult(){
+  document.getElementById('qGame').style.display='none';
+  qCount.style.display='none';
+  qbarFill.style.width='100%';
+  var res = document.getElementById('qResult');
+  res.classList.add('show');
+  var pct = score/QUESTIONS.length;
+  document.getElementById('scoreNum').textContent = score;
+  document.getElementById('totNum').textContent = QUESTIONS.length;
+  document.getElementById('scoreRing').style.setProperty('--deg', (pct*360)+'deg');
+  var t = document.getElementById('resTitle');
+  var m = document.getElementById('resMsg');
+  if(pct === 1){ t.textContent='🌟 Nota máxima!'; m.textContent='Você domina círculos, perímetro e o número π. Manda ver!'; }
+  else if(pct >= 0.75){ t.textContent='🎉 Muito bem!'; m.textContent='Você entendeu o principal. Revise os passos das que errou e fica perfeito.'; }
+  else if(pct >= 0.5){ t.textContent='👍 Bom começo!'; m.textContent='Você já pegou várias ideias. Volte nos passos 4, 5 e 6 para fixar as fórmulas.'; }
+  else { t.textContent='💪 Bora revisar!'; m.textContent='Sem problema: leia a aula de novo com calma, brinque com as animações e tente outra vez.'; }
+}
+
+document.getElementById('qRestart').addEventListener('click', function(){
+  qi=0; score=0;
+  document.getElementById('qResult').classList.remove('show');
+  document.getElementById('qGame').style.display='';
+  qCount.style.display='';
+  render();
+  document.getElementById('quiz').scrollIntoView({behavior:'smooth'});
+});
+
+render();
+</script>
+</body>
+</html>
